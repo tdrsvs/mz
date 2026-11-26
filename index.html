@@ -97,7 +97,7 @@ const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelecto
 const RATE=1500,f=n=>Math.round(n).toLocaleString('en-US'),cur=n=>S.set.cur=='USD'?'$'+(n/RATE).toLocaleString('en-US',{maximumFractionDigits:2}):f(n)+' د.ع';
 const day=n=>{const t=new Date();t.setDate(t.getDate()-n);return t.toISOString()};
 const dt=s=>s.slice(0,10)+' '+new Date(s).toTimeString().slice(0,5);
-const K='wos_v2',ST=['قيد التجهيز','تم الشحن','مكتمل'],SC=['o','b','g'],CATS=['إلكترونيات','أثاث','مواد غذائية','مكاتب'];
+const K='wos_v3',ST=['قيد التجهيز','تم الشحن','مكتمل'],SC=['o','b','g'],CATS=['إلكترونيات','أثاث','مواد غذائية','مكاتب'];
 const PL=['إدارة المنتجات','إدارة المخزون','المبيعات','التقارير'];
 const NAV=[['dash','الرئيسية','home'],['wh','المستودعات','store'],['pr','المنتجات','box'],['inv','المخزون','swap'],['sl','المبيعات','cart'],['cu','العملاء','users'],['em','الموظفون','shield'],['set','الإعدادات','cog']];
 let S,page='dash',sort=['n',1],mvf={t:'',d:''};
@@ -105,11 +105,11 @@ function seed(){
  const pr=[['لابتوب برو 15',0,34,4200,3500,1,'💻'],['سماعات لاسلكية',0,8,450,280,1,'🎧'],['كرسي مكتب مريح',1,52,780,520,2,'🪑'],['ساعة ذكية',0,6,1100,800,2,'⌚'],['قهوة مختصة 1كجم',2,140,95,60,3,'☕'],['زيت زيتون 5 لتر',2,75,210,150,3,'🫒'],['طابعة ليزر',3,19,1350,980,1,'🖨️'],['مكتب خشبي',1,11,1900,1300,2,'🗄️']].map((a,i)=>({id:i+1,n:a[0],c:CATS[a[1]],q:a[2],p:a[3]*250,k:a[4]*250,w:a[5],e:a[6],b:'6281'+(100000+(i+1)*7919),min:10}));
  const mk=(id,c,it,s,d)=>{let t=0,pf=0;it.forEach(([p,q])=>{const x=pr[p-1];t+=x.p*q;pf+=(x.p-x.k)*q});return{id,c,it,t,pf,s,d:day(d)}};
  return{pr,
- wh:[{id:1,n:'المستودع الرئيسي',l:'الرياض – المنطقة الصناعية',cap:2000,s:'نشط'},{id:2,n:'مستودع الغرب',l:'جدة – طريق الميناء',cap:1200,s:'نشط'},{id:3,n:'مستودع التبريد',l:'الدمام – الواحة',cap:600,s:'صيانة'}],
- cu:[{id:1,n:'شركة النخبة للتجهيزات',ph:'0551234567',ct:'الرياض',nt:'عميل جملة، يفضّل الدفع الآجل.'},{id:2,n:'مؤسسة الأفق',ph:'0509876543',ct:'جدة',nt:''},{id:3,n:'سارة العتيبي',ph:'0533344556',ct:'الدمام',nt:'تطلب التوصيل صباحاً.'},{id:4,n:'مكتبة المعرفة',ph:'0561122334',ct:'مكة',nt:''},{id:5,n:'خالد المنصور',ph:'0547788990',ct:'الرياض',nt:'عميل جديد.'}],
+ wh:[{id:1,n:'المستودع الرئيسي',l:'بغداد – المنطقة الصناعية',cap:2000,s:'نشط'},{id:2,n:'مستودع الغرب',l:'البصرة – طريق ميناء أم قصر',cap:1200,s:'نشط'},{id:3,n:'مستودع التبريد',l:'أربيل – طريق الصناعة',cap:600,s:'صيانة'}],
+ cu:[{id:1,n:'شركة النخبة للتجهيزات',ph:'07701234567',ct:'بغداد',nt:'عميل جملة، يفضّل الدفع الآجل.'},{id:2,n:'مؤسسة الأفق',ph:'07809876543',ct:'البصرة',nt:''},{id:3,n:'سارة الجبوري',ph:'07503344556',ct:'أربيل',nt:'تطلب التوصيل صباحاً.'},{id:4,n:'مكتبة المعرفة',ph:'07911223344',ct:'النجف',nt:''},{id:5,n:'خالد المنصور',ph:'07707788990',ct:'الموصل',nt:'عميل جديد.'}],
  iv:[mk(1006,1,[[6,12],[5,6]],1,0),mk(1005,5,[[4,1]],0,0),mk(1004,4,[[5,10]],2,1),mk(1003,2,[[7,2],[8,1]],1,2),mk(1002,3,[[3,1]],2,4),mk(1001,1,[[1,2],[2,3]],2,6)],
  mv:[{id:6,p:5,t:'out',q:10,d:day(1),n:'بيع #1004'},{id:5,p:4,t:'out',q:2,d:day(2),n:'بيع'},{id:4,p:7,t:'in',q:10,d:day(3),n:'شحنة مورد'},{id:3,p:3,t:'in',q:30,d:day(5),n:'شحنة مورد'},{id:2,p:2,t:'out',q:3,d:day(6),n:'بيع #1001'},{id:1,p:1,t:'in',q:20,d:day(7),n:'شحنة مورد'}],
- em:[{n:'أحمد المالكي',r:'مدير النظام',a:'سجّل الدخول الآن',p:[1,1,1,1]},{n:'ليلى الحربي',r:'أمينة مستودع',a:'سجّلت دخول منتج قبل ساعة',p:[1,1,0,0]},{n:'عمر الشهري',r:'مسؤول مبيعات',a:'أصدر فاتورة #1006',p:[0,0,1,1]},{n:'نورة القحطاني',r:'محاسبة',a:'راجعت تقرير الأرباح أمس',p:[0,0,1,1]}],
+ em:[{n:'أحمد المالكي',r:'مدير النظام',a:'سجّل الدخول الآن',p:[1,1,1,1]},{n:'ليلى الدليمي',r:'أمينة مستودع',a:'سجّلت دخول منتج قبل ساعة',p:[1,1,0,0]},{n:'عمر التميمي',r:'مسؤول مبيعات',a:'أصدر فاتورة #1006',p:[0,0,1,1]},{n:'زينب الكعبي',r:'محاسبة',a:'راجعت تقرير الأرباح أمس',p:[0,0,1,1]}],
  nt:[{t:'مرحباً بك في Warehouse OS',ic:'bell',d:day(0),u:1}],set:{dark:0,notif:1,cur:'IQD',ac:'#0e5a63'},user:'أحمد المالكي',in:0}}
 function load(){try{const s=JSON.parse(localStorage.getItem(K));if(s&&s.pr)return s}catch(e){}return seed()}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
@@ -133,7 +133,7 @@ const V={
 dash(){const lo=S.pr.filter(p=>p.q<=p.min),val=S.pr.reduce((a,p)=>a+p.q*p.k,0),w=wk(),mx=Math.max(...w,1),pf=S.iv.reduce((a,v)=>a+v.pf,0);
  return `<div class="hero"><small style="color:#fff9">قيمة المخزون</small><b>${cur(val)}</b><span>${I('trend')} ${S.pr.length} منتجات في ${S.wh.length} مستودعات</span></div>
  <div class="gr g4">${tile('المنتجات',S.pr.length,'box')}${tile('مبيعات اليوم',cur(w[6]),'cart')}${tile('الأرباح',cur(pf),'trend')}${tile('التنبيهات',lo.length,'bell')}</div>
- <div class="gr g2"><div class="pn"><h3>مبيعات آخر 7 أيام</h3><svg class="chart" viewBox="0 0 350 150">${w.map((v,i)=>{const h=v/mx*100,x=(6-i)*50+10;return `<rect class="bt" x="${x}" y="${120-h}" width="32" height="${h}" rx="8" style="fill:var(--ac)" opacity="${.5+i*.08}"/><text x="${x+16}" y="142" text-anchor="middle" font-size="11" style="fill:var(--mu)">${new Date(Date.now()-(6-i)*864e5).toLocaleDateString('ar',{weekday:'short'})}</text>`}).join('')}</svg></div>
+ <div class="gr g2"><div class="pn"><h3>مبيعات آخر 7 أيام</h3><svg class="chart" viewBox="0 0 350 150">${w.map((v,i)=>{const h=v/mx*100,x=(6-i)*50+10;return `<rect class="bt" x="${x}" y="${120-h}" width="32" height="${h}" rx="8" style="fill:var(--ac)" opacity="${.5+i*.08}"/><text x="${x+16}" y="142" text-anchor="middle" font-size="11" style="fill:var(--mu)">${new Date(Date.now()-(6-i)*864e5).toLocaleDateString('ar-IQ',{weekday:'short'})}</text>`}).join('')}</svg></div>
  <div class="pn"><h3>تنبيهات المخزون</h3>${lo.map(p=>`<div class="li"><span class="pe">${p.e}</span><div><b>${p.n}</b><small>${wn(p.w)}</small></div><span class="ch ${sts(p)[1]}">${p.q} قطعة</span></div>`).join('')||'<p class="mu">كل المنتجات بمستوى آمن</p>'}</div></div>
  <div class="pn"><h3>آخر العمليات</h3>${S.mv.slice(0,5).map(mvRow).join('')}</div>`},
 wh(){return `<div class="tr"><span class="mu" style="flex:1">اسحب المنتج وأفلته على مستودع آخر لنقله</span><button class="b" data-a="nwh">${I('plus')}مستودع جديد</button></div><div class="gr g3">${S.wh.map(w=>{const ps=S.pr.filter(p=>p.w==w.id),u=ps.reduce((a,p)=>a+p.q,0),pc=Math.min(100,u/w.cap*100);
